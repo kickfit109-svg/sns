@@ -1,0 +1,4 @@
+# パーソナルジム109（takaogym.netlify.app）
+# Netlify はこのブランチ（takaogym-site）の public/ をそのまま公開する。ビルド処理はなし。
+[build]
+  publish = "public"

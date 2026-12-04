@@ -1,0 +1,10 @@
+/lp       /           301
+/lp/*     /           301
+/price    /#plan      301
+/price/*  /#plan      301
+/trial    /#taiken    301
+/trial/*  /#taiken    301
+/access   /#access    301
+/access/* /#access    301
+/faq      /#faq       301
+/faq/*    /#faq       301
