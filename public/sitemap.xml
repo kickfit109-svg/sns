@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://takaogym.netlify.app/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
-  <url><loc>https://takaogym.netlify.app/column/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://takaogym.netlify.app/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://takaogym.netlify.app/column/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://takaogym.netlify.app/column/personal-gym-futsuu-gym-chigai/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://takaogym.netlify.app/column/kintore-kouka-itsukara/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://takaogym.netlify.app/column/takaosan-tozan-kintore/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
   <url><loc>https://takaogym.netlify.app/column/takao-personal-gym-erabikata/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
