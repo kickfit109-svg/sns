@@ -18,3 +18,7 @@ data/patterns.json
 
 # os
 .DS_Store
+
+# reserve（予約システム）のデータベース：お客様の個人情報が入るので絶対にコミットしない
+data/*.sqlite3
+data/*.sqlite3-*

@@ -1,0 +1,46 @@
+:root { --main: #e4572e; --ink: #222; --muted: #777; --bg: #faf8f5; --line: #06c755; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+header.top { background: var(--ink); color: #fff; padding: .8rem 1rem; font-weight: bold; display: flex; align-items: center; }
+header.top a { color: #fff; text-decoration: none; }
+main { max-width: 640px; margin: 0 auto; padding: 1rem; }
+body.admin main { max-width: 1000px; }
+h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin-top: 1.6rem; }
+a { color: var(--main); }
+.muted { color: var(--muted); } .small { font-size: .85rem; }
+.flash { background: #fff3cd; border: 1px solid #f0d58a; padding: .6rem .8rem; border-radius: 8px; }
+.menus { list-style: none; padding: 0; display: grid; gap: .7rem; }
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e0da; border-radius: 12px; padding: 1rem; color: var(--ink); text-decoration: none; }
+.card .desc { font-size: .9rem; color: var(--muted); }
+.days { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .4rem; }
+.day { flex: 0 0 auto; width: 3.4rem; text-align: center; background: #fff; border: 1px solid #e5e0da; border-radius: 10px; padding: .3rem 0; color: var(--ink); text-decoration: none; font-weight: bold; display: flex; flex-direction: column; line-height: 1.2; }
+.day small { font-weight: normal; font-size: .7rem; }
+.day.sat { color: #2a62c9; } .day.sun { color: #d33; }
+.day.active { background: var(--main); border-color: var(--main); color: #fff; }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .5rem; }
+.time { background: #fff; border: 2px solid var(--main); border-radius: 10px; text-align: center; padding: .6rem 0; font-weight: bold; text-decoration: none; }
+.empty { background: #fff; padding: 1rem; border-radius: 10px; color: var(--muted); }
+.summary { background: #fff; border-radius: 12px; padding: 1rem; display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; }
+.summary dt { color: var(--muted); } .summary dd { margin: 0; font-weight: bold; }
+.stack { display: grid; gap: 1rem; }
+.stack label { display: grid; gap: .3rem; font-weight: bold; }
+input, select, textarea, button { font: inherit; padding: .6rem; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+button { cursor: pointer; }
+button.primary { background: var(--main); color: #fff; border: none; padding: .9rem; font-weight: bold; }
+button.danger { background: #fff; color: #c00; border: 1px solid #c00; width: 100%; padding: .8rem; }
+button.link { background: none; border: none; color: var(--main); padding: 0 .3rem; text-decoration: underline; }
+header button.link { color: #ccc; }
+.req { background: var(--main); color: #fff; font-size: .7rem; padding: 0 .4rem; border-radius: 4px; }
+.inline { display: inline; } .right { margin-left: auto; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row input[name=name], .row input[name=staff] { width: 9rem; }
+.daynav { display: flex; justify-content: space-between; align-items: center; }
+table.list { width: 100%; border-collapse: collapse; background: #fff; }
+table.list th, table.list td { border-bottom: 1px solid #eee; padding: .5rem; text-align: left; vertical-align: top; font-size: .92rem; }
+tr.st-cancelled, tr.st-no_show { opacity: .45; } tr.st-confirmed td:first-child { border-left: 4px solid var(--line); }
+.tag { font-size: .7rem; background: #eee; padding: 0 .4rem; border-radius: 4px; }
+.tag.line { background: var(--line); color: #fff; }
+.shifts { padding-left: 1.2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 3px; }
+.cell { background: #fff; border-radius: 4px; padding: .2rem .3rem; font-size: .75rem; display: flex; justify-content: space-between; }
+.cell.some { background: #ffe6d8; } .cell.full { background: var(--main); color: #fff; } .cell.off { background: #ddd; color: #999; }

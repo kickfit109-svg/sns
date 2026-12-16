@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if new %}<h1>ご予約を受け付けました</h1>
+<p class="muted small">このページをブックマークしておくと、あとから確認・キャンセルできます。</p>
+{% else %}<h1>ご予約内容</h1>{% endif %}
+<dl class="summary">
+  <dt>お名前</dt><dd>{{ b.customer_name }} 様</dd>
+  <dt>日時</dt><dd>{{ fmt_dt(b.start) }}〜</dd>
+  <dt>メニュー</dt><dd>{{ b.menu_name }}</dd>
+  <dt>状態</dt><dd>{{ status_labels[b.status] }}</dd>
+</dl>
+{% if can_cancel %}
+<form method="post" action="{{ url_for('cancel_booking', token=b.token) }}" onsubmit="return confirm('キャンセルしてよろしいですか？');">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <button type="submit" class="danger">予約をキャンセルする</button>
+</form>
+<p class="muted small">ご予約の{{ store.cancel_deadline_minutes // 60 }}時間前までキャンセルできます。</p>
+{% elif b.status in ('booked', 'confirmed') %}
+<p class="muted small">キャンセル期限を過ぎています。お手数ですが LINE でお店にご連絡ください。</p>
+{% endif %}
+<p><a href="{{ url_for('index') }}">別のご予約をする</a></p>
+{% endblock %}

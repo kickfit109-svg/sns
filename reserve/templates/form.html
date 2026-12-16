@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('choose_time', menu_id=menu.id, date=start.date().isoformat()) }}">← 時間選択に戻る</a></p>
+<h1>ご予約内容の入力</h1>
+<dl class="summary">
+  <dt>日時</dt><dd>{{ fmt_dt(start) }}〜</dd>
+  <dt>メニュー</dt><dd>{{ menu.name }}（{{ menu.minutes }}分）</dd>
+</dl>
+<form method="post" action="{{ url_for('booking_form', menu_id=menu.id) }}" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="start" value="{{ start.strftime('%Y-%m-%dT%H:%M') }}">
+  <input type="hidden" name="id_token" value="">
+  <label>お名前 <span class="req">必須</span><input name="name" value="{{ form.name }}" maxlength="50" required autocomplete="name"></label>
+  <label>電話番号 <span class="muted">任意</span><input name="phone" value="{{ form.phone }}" maxlength="20" inputmode="tel" autocomplete="tel"></label>
+  <label>ご要望など <span class="muted">任意</span><textarea name="note" maxlength="500" rows="3">{{ form.note }}</textarea></label>
+  <p class="line-linked muted small" hidden>LINE で予約確認とお知らせをお送りします。</p>
+  <button type="submit" class="primary">この内容で予約する</button>
+</form>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}予約表 {{ day }}{% endblock %}
+{% block body_class %}admin{% endblock %}
+{% block home %}{{ url_for('admin_day') }}{% endblock %}
+{% block header_extra %}
+<form method="post" action="{{ url_for('admin_logout') }}" class="inline right">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link">ログアウト</button></form>
+{% endblock %}
+{% block content %}
+<nav class="daynav">
+  <a href="{{ url_for('admin_day', date=prev.isoformat()) }}">← 前日</a>
+  <form method="get"><input type="date" name="date" value="{{ day.isoformat() }}" onchange="this.form.submit()"></form>
+  <a href="{{ url_for('admin_day', date=next.isoformat()) }}">翌日 →</a>
+</nav>
+<h1>{{ day.month }}月{{ day.day }}日({{ weekdays[day.weekday()] }}){% if closed %} <span class="tag">定休日</span>{% endif %}</h1>
+
+<section>
+<h2>予約一覧（{{ bookings|selectattr('status', 'in', ['booked','confirmed','visited'])|list|length }}件）</h2>
+{% if bookings %}
+<table class="list">
+<tr><th>時間</th><th>お客様</th><th>メニュー</th><th>状態</th><th></th></tr>
+{% for b in bookings %}
+<tr class="st-{{ b.status }}">
+  <td>{{ b.start[11:] }}〜{{ b.end[11:] }}</td>
+  <td>{{ b.customer_name }}{% if b.line_user_id %} <span class="tag line">LINE</span>{% endif %}
+      {% if b.phone %}<br><small>{{ b.phone }}</small>{% endif %}
+      {% if b.note %}<br><small class="muted">{{ b.note }}</small>{% endif %}</td>
+  <td>{{ b.menu_name }}<br><small class="muted">{{ {'web':'Web','line':'LINE','admin':'店頭入力'}.get(b.source, b.source) }}</small></td>
+  <td>{{ status_labels[b.status] }}</td>
+  <td>
+    <form method="post" action="{{ url_for('admin_set_status', booking_id=b.id) }}" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <select name="status" onchange="this.form.submit()">
+        {% for k, v in status_labels.items() %}<option value="{{ k }}"{% if k == b.status %} selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% else %}<p class="empty">予約はありません</p>{% endif %}
+</section>
+
+<section>
+<h2>予約を手で入れる（店頭・電話・他サイトからの予約）</h2>
+<form method="post" action="{{ url_for('admin_add_booking') }}" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="date" value="{{ day.isoformat() }}">
+  <input type="time" name="time" step="{{ store.slot_minutes * 60 }}" required>
+  <select name="menu_id">{% for m in menus %}<option value="{{ m.id }}">{{ m.name }}（{{ m.minutes }}分）</option>{% endfor %}</select>
+  <input name="name" placeholder="お名前" required>
+  <input name="phone" placeholder="電話（任意）">
+  <input name="note" placeholder="メモ（任意）">
+  <button type="submit" class="primary">追加</button>
+</form>
+</section>
+
+<section>
+<h2>出勤（この人数で受けられる枠が決まります）</h2>
+{% if shifts %}
+<ul class="shifts">
+{% for s in shifts %}
+  <li>{{ s.staff }} {{ s.start[11:] }}〜{{ s.end[11:] }}
+    <form method="post" action="{{ url_for('admin_delete_shift', shift_id=s.id) }}" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="date" value="{{ day.isoformat() }}">
+      <button class="link">削除</button></form></li>
+{% endfor %}
+</ul>
+{% else %}<p class="muted small">出勤が未登録のため、営業時間中は {{ store.default_staff }} 人で受け付けます。</p>{% endif %}
+<form method="post" action="{{ url_for('admin_add_shift') }}" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="date" value="{{ day.isoformat() }}">
+  <input name="staff" placeholder="スタッフ名" required>
+  <input type="time" name="start" step="{{ store.slot_minutes * 60 }}" value="{{ store.open.strftime('%H:%M') }}" required>
+  〜<input type="time" name="end" step="{{ store.slot_minutes * 60 }}" value="{{ store.close.strftime('%H:%M') }}" required>
+  <button type="submit">出勤を追加</button>
+</form>
+</section>
+
+<section>
+<h2>{{ store.slot_minutes }}分ごとの埋まり具合</h2>
+<div class="grid">
+{% for t, used, cap in rows %}
+  <div class="cell {% if cap == 0 %}off{% elif used >= cap %}full{% elif used %}some{% endif %}">
+    <span>{{ t.strftime('%H:%M') }}</span><b>{{ used }}/{{ cap }}</b></div>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

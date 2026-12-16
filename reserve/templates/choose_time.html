@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">← メニュー選択に戻る</a></p>
+<h1>{{ menu.name }}<span class="muted">（{{ menu.minutes }}分）</span></h1>
+<h2>日にち</h2>
+<div class="days">
+{% for d in days %}
+  <a class="day{% if d == day %} active{% endif %}{% if d.weekday() == 5 %} sat{% elif d.weekday() == 6 %} sun{% endif %}"
+     href="{{ url_for('choose_time', menu_id=menu.id, date=d.isoformat()) }}">
+    <small>{{ d.month }}/</small>{{ d.day }}<small>{{ weekdays[d.weekday()] }}</small></a>
+{% endfor %}
+</div>
+<h2>{{ day.month }}月{{ day.day }}日({{ weekdays[day.weekday()] }}) の空き時間</h2>
+{% if starts %}
+<div class="times">
+  {% for t in starts %}
+  <a class="time" href="{{ url_for('booking_form', menu_id=menu.id, start=t.strftime('%Y-%m-%dT%H:%M')) }}">{{ t.strftime('%H:%M') }}</a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">この日は空きがありません。別の日をお選びください。</p>
+{% endif %}
+{% endblock %}

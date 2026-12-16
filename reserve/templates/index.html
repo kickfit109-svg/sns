@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>メニューを選んでください</h1>
+<ul class="menus">
+{% for m in menus %}
+  <li><a class="card" href="{{ url_for('choose_time', menu_id=m.id) }}">
+    <strong>{{ m.name }}</strong>
+    <span class="muted">{{ m.minutes }}分{% if m.price %}・{{ "{:,}".format(m.price) }}円{% endif %}</span>
+    {% if m.description %}<span class="desc">{{ m.description }}</span>{% endif %}
+  </a></li>
+{% endfor %}
+</ul>
+<p class="muted small">24時間ご予約いただけます。</p>
+{% endblock %}

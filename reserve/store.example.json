@@ -1,0 +1,18 @@
+{
+  "name": "kickfit109",
+  "timezone": "Asia/Tokyo",
+  "slot_minutes": 15,
+  "open": "10:00",
+  "close": "21:00",
+  "closed_weekdays": [],
+  "closed_dates": [],
+  "booking_days_ahead": 30,
+  "min_lead_minutes": 60,
+  "cancel_deadline_minutes": 180,
+  "default_staff": 1,
+  "menus": [
+    {"id": "trial", "name": "体験レッスン（サンプル）", "minutes": 60, "price": 0, "description": "はじめての方向け"},
+    {"id": "personal45", "name": "パーソナル45分（サンプル）", "minutes": 45, "price": 0, "description": ""},
+    {"id": "personal30", "name": "パーソナル30分（サンプル）", "minutes": 30, "price": 0, "description": ""}
+  ]
+}

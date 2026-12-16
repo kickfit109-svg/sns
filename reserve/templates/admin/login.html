@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}管理画面ログイン{% endblock %}
+{% block content %}
+<h1>管理画面</h1>
+{% if disabled %}
+<p>管理画面を使うには、環境変数 RESERVE_ADMIN_PASSWORD を設定してください。</p>
+{% else %}
+<form method="post" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>パスワード<input type="password" name="password" required autocomplete="current-password"></label>
+  <button type="submit" class="primary">ログイン</button>
+</form>
+{% endif %}
+{% endblock %}
