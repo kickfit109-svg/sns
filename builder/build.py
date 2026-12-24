@@ -110,6 +110,7 @@ def cta():
 <p class="big">1回20分・月9,900円〜<br>体験2,000円 → <em>当日入会で0円</em></p>
 <p class="small">運動初心者大歓迎／相談だけでもOK／無理な勧誘なし</p>
 <a class="btn-line" href="{LINE}" data-line="column_cta" target="_blank" rel="noopener">LINEで体験を予約する</a>
+<p class="small"><a href="/">高尾・狭間のパーソナルジム109の料金・アクセスを見る</a></p>
 </div>"""
 
 def author():
@@ -187,7 +188,7 @@ for a in ARTICLES:
     rel = '<div class="rel"><h2>あわせて読みたい</h2><ul class="cards">' + "".join(card(BY_SLUG[r]) for r in related(a)) + "</ul></div>"
     s = head(page_title, a["desc"], url, [art_ld, bc]) + header() + f"""
 <main class="wrap">
-<nav class="bc"><a href="/">トップ</a> ＞ <a href="/column/">コラム</a> ＞ {esc(a["theme"])}</nav>
+<nav class="bc"><a href="/">高尾のパーソナルジム109</a> ＞ <a href="/column/">コラム</a> ＞ {esc(a["theme"])}</nav>
 <article>
 <span class="tag">{esc(a["theme"])}</span>
 <h1>{esc(a["title"])}</h1>
