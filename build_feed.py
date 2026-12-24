@@ -9,7 +9,7 @@ FEED = "https://raw.githubusercontent.com/kickfit109-svg/sns/vonnector-feed/feed
 JST = timezone(timedelta(hours=9))
 KEEP = 20
 NG = ["選挙", "立候補", "出馬", "投票", "当選", "一票", "公約", "応援", "支持", "後援会", "議会へ送",
-      "消防団", "少年野球", "ポニークラブ", "桑都クラブ", "KickFit", "Kick Fit", "無料体験",
+      "消防団", "体験会", "募集中", "入団", "会費", "KickFit", "Kick Fit", "無料体験",
       "未来を切り拓", "誰もが輝ける", "絆を深め", "可能性を秘め", "共に歩んで", "改革します", "実現します", "お約束します"]
 
 def load():
