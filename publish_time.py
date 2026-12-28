@@ -5,11 +5,11 @@ from datetime import datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
 # 回: (はじまり, 幅の分数)  朝 7:10〜8:50 / 昼 12:05〜13:45 / 夜 18:15〜20:15
-WINDOW = {1: ((7, 10), 100), 2: ((12, 5), 100), 3: ((18, 15), 120)}
+WINDOW = {1: ((7, 10), 100), 2: ((12, 5), 100), 3: ((18, 15), 120), 4: ((18, 15), 120)}  # 4 は同じ日の夜の追加分
 
 def when(aid):
-    m = re.fullmatch(r"(\d{4}-\d\d-\d\d)-([123])", aid)
-    if not m: sys.exit("NG 記事番号は YYYY-MM-DD-1〜3")
+    m = re.fullmatch(r"(\d{4}-\d\d-\d\d)-([1-4])", aid)
+    if not m: sys.exit("NG 記事番号は YYYY-MM-DD-1〜4")
     day, slot = datetime.fromisoformat(m[1]), int(m[2])
     (h, mi), width = WINDOW[slot]
     frac = (day.toordinal() * 0.6180339887 + slot * 0.29) % 1

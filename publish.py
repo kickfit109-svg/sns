@@ -19,15 +19,15 @@ if aid == "--stock":
     git("fetch", "origin", BR); git("merge", "--ff-only", f"origin/{BR}"); git("add", "-A", "reserve")
     git(*ID, "commit", "-m", "予備の記事を更新", "--", "reserve"); git("push", "origin", BR); print("予備を保存しました"); sys.exit(0)
 src = sys.argv[3] if sys.argv[2:3] == ["--from"] else None
-if not re.fullmatch(r"\d{4}-\d\d-\d\d-[123]", aid): sys.exit("NG 記事番号")
+if not re.fullmatch(r"\d{4}-\d\d-\d\d-[1-4]", aid): sys.exit("NG 記事番号")
 if aid[:10] != now.strftime("%Y-%m-%d"): sys.exit("NG 今日の記事ではない")
-if not "2026-12-31" <= aid[:10] <= "2027-03-31": sys.exit("NG 公開する期間の外")
+if not ("2026-12-29" if aid.endswith(("-3", "-4")) else "2026-12-31") <= aid[:10] <= "2027-03-31": sys.exit("NG 公開する期間の外")
 if git("branch", "--show-current").stdout.strip() != BR: sys.exit("NG ブランチが違う")
 git("fetch", "origin", BR)
 if git("cat-file", "-e", f"origin/{BR}:{path}", check=False).returncode == 0:
     print("この回の記事はもう公開済み"); sys.exit(0)
 git("checkout", "--", "feed.xml"); git("merge", "--ff-only", f"origin/{BR}")
-if src and (not re.fullmatch(r"reserve/(column|series)-\d\d\d\.json", src) or ("series" in src) != aid.endswith("-3")):
+if src and (not re.fullmatch(r"reserve/(column|series)-\d\d\d\.json", src) or ("series" in src) != aid.endswith(("-3", "-4"))):
     sys.exit("NG 予備の種類が回と合わない")
 a = json.load(open(src or path, encoding="utf-8")); a["date"] = now.isoformat(timespec="seconds")
 json.dump(a, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

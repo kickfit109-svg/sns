@@ -13,7 +13,7 @@ NG = ["選挙", "立候補", "出馬", "投票", "当選", "一票", "公約", "
       "消防団", "体験会", "募集中", "入団", "会費", "KickFit", "Kick Fit", "無料体験",
       "未来を切り拓", "誰もが輝ける", "絆を深め", "可能性を秘め", "共に歩んで", "改革します", "実現します", "お約束します"]
 
-# 夜の回（末尾 -3）は新シリーズ。見出しは付けず、3つのまとまりを空の段落 "" で区切る
+# 夜の回（末尾 -3。同じ日の追加分は -4）は新シリーズ。見出しは付けず、3つのまとまりを空の段落 "" で区切る
 SERIES = "【八王子と生きる。】"
 RESERVE = "--reserve" in sys.argv
 NG_SERIES = ["市議", "議員", "任期", "告示", "約束", "任せてください", "私なら", "私が変え", "変えてみせ",
@@ -26,8 +26,8 @@ def load():
         a = json.load(open(p, encoding="utf-8"))
         body = "".join(a["paragraphs"]); text = a["title"] + body + a["source"]
         e = lambda m: errs.append(f"{n}: {m}")
-        if not re.fullmatch(r"(column|series)-\d\d\d" if RESERVE else r"\d{4}-\d\d-\d\d-[123]", n): e("ファイル名")
-        series = n.startswith("series-") or n.endswith("-3") and not RESERVE; head = SERIES if series else "【コラム】"
+        if not re.fullmatch(r"(column|series)-\d\d\d" if RESERVE else r"\d{4}-\d\d-\d\d-[1-4]", n): e("ファイル名")
+        series = n.startswith("series-") or n.endswith(("-3", "-4")) and not RESERVE; head = SERIES if series else "【コラム】"
         if not a["title"].startswith(head): e(f"タイトルは{head}で始める")
         if len(a["title"]) > 50: e("タイトルが50文字超")
         lo, hi = (250, 550) if series else (150, 450)
