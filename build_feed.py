@@ -1,4 +1,5 @@
-"""articles/*.json を確かめて feed.xml を作る。NG が1つでもあれば何も書かずに終了コード1。"""
+"""articles/*.json を確かめて feed.xml を作る。NG が1つでもあれば何も書かずに終了コード1。
+--reserve を付けると、予備の記事（reserve/*.json）だけを確かめる。feed.xml は書かない。"""
 import glob, html, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -12,29 +13,29 @@ NG = ["選挙", "立候補", "出馬", "投票", "当選", "一票", "公約", "
       "消防団", "体験会", "募集中", "入団", "会費", "KickFit", "Kick Fit", "無料体験",
       "未来を切り拓", "誰もが輝ける", "絆を深め", "可能性を秘め", "共に歩んで", "改革します", "実現します", "お約束します"]
 
-# 夜の回（末尾 -3）は新シリーズ。決まった3つの見出しで書く
+# 夜の回（末尾 -3）は新シリーズ。見出しは付けず、3つのまとまりを空の段落 "" で区切る
 SERIES = "【八王子と生きる。】"
-HEADS = ["■事実", "■問題", "■私はこうしたい"]
+RESERVE = "--reserve" in sys.argv
 NG_SERIES = ["市議", "議員", "任期", "告示", "約束", "任せてください", "私なら", "私が変え", "変えてみせ",
              "実現させ", "実現し", "してみせます", "無償化し", "怠慢", "無駄", "失政", "許せない", "おかしい"]
 
 def load():
     out, errs, titles = [], [], {}
-    for p in sorted(glob.glob("articles/*.json")):
+    for p in sorted(glob.glob("reserve/*.json" if RESERVE else "articles/*.json")):
         n = os.path.basename(p)[:-5]
         a = json.load(open(p, encoding="utf-8"))
         body = "".join(a["paragraphs"]); text = a["title"] + body + a["source"]
         e = lambda m: errs.append(f"{n}: {m}")
-        if not re.fullmatch(r"\d{4}-\d\d-\d\d-[123]", n): e("ファイル名")
-        series = n.endswith("-3"); head = SERIES if series else "【コラム】"
+        if not re.fullmatch(r"(column|series)-\d\d\d" if RESERVE else r"\d{4}-\d\d-\d\d-[123]", n): e("ファイル名")
+        series = n.startswith("series-") or n.endswith("-3") and not RESERVE; head = SERIES if series else "【コラム】"
         if not a["title"].startswith(head): e(f"タイトルは{head}で始める")
         if len(a["title"]) > 50: e("タイトルが50文字超")
         lo, hi = (250, 550) if series else (150, 450)
         if not lo <= len(body) <= hi: e(f"本文が{len(body)}字（{lo}〜{hi}字）")
         if series:
-            ps = a["paragraphs"]; at = [i for i, s in enumerate(ps) if s.startswith("■")]
-            if [ps[i] for i in at] != HEADS or at[0] != 0 or any(j - i < 2 for i, j in zip(at, at[1:] + [len(ps)])):
-                e("見出しは ■事実 → ■問題 → ■私はこうしたい の順で、それぞれに本文を付ける")
+            parts = "\n".join(a["paragraphs"]).split("\n\n")
+            if len(parts) != 3 or any(not t.strip() or t != t.strip() for t in parts): e('空の段落 "" 2つで、3つのまとまりに分ける')
+            if any(re.match(r"[■●◆▼【]|(事実|問題|課題|私はこうしたい)([：:」]|$)", t) for t in a["paragraphs"]): e("見出しは付けない")
         if not a["source"].startswith("参考："): e("参考資料がない")
         if not a.get("source_urls") or any(not u.startswith("https://") for u in a["source_urls"]): e("source_urls がない")
         if any(not re.match(r"https://([\w-]+\.)*(city\.hachioji\.tokyo\.jp|metro\.tokyo\.(lg\.)?jp|go\.jp)/", u) for u in a.get("source_urls", [])): e("公的機関以外の出典")
@@ -51,11 +52,15 @@ def load():
 arts, errs = load()
 if errs:
     print("NG\n" + "\n".join(errs)); sys.exit(1)
+if RESERVE:
+    print(f"OK 予備 コラム{sum(a['id'].startswith('column') for a in arts)}本・シリーズ{sum(a['id'].startswith('series') for a in arts)}本")
+    sys.exit(0)
 arts.sort(key=lambda a: a["when"], reverse=True)
 x = html.escape
 items = []
 for a in arts[:KEEP]:
-    h = "".join(f"<p>{x(s, quote=False)}</p>" for s in a["paragraphs"] + [a["source"]])
+    gap = [""] if "" in a["paragraphs"] else []
+    h = "".join(f"<p>{x(s, quote=False) or '&nbsp;'}</p>" for s in a["paragraphs"] + gap + [a["source"]])
     link = f"{SITE}?column={a['id']}"
     items.append(f"""  <item>
     <title>{x(a['title'])}</title>
