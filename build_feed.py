@@ -12,6 +12,12 @@ NG = ["選挙", "立候補", "出馬", "投票", "当選", "一票", "公約", "
       "消防団", "体験会", "募集中", "入団", "会費", "KickFit", "Kick Fit", "無料体験",
       "未来を切り拓", "誰もが輝ける", "絆を深め", "可能性を秘め", "共に歩んで", "改革します", "実現します", "お約束します"]
 
+# 夜の回（末尾 -3）は新シリーズ。決まった3つの見出しで書く
+SERIES = "【八王子と生きる。】"
+HEADS = ["■事実", "■問題", "■私はこうしたい"]
+NG_SERIES = ["市議", "議員", "任期", "告示", "約束", "任せてください", "私なら", "私が変え", "変えてみせ",
+             "実現させ", "実現し", "してみせます", "無償化し", "怠慢", "無駄", "失政", "許せない", "おかしい"]
+
 def load():
     out, errs, titles = [], [], {}
     for p in sorted(glob.glob("articles/*.json")):
@@ -19,14 +25,20 @@ def load():
         a = json.load(open(p, encoding="utf-8"))
         body = "".join(a["paragraphs"]); text = a["title"] + body + a["source"]
         e = lambda m: errs.append(f"{n}: {m}")
-        if not re.fullmatch(r"\d{4}-\d\d-\d\d-[12]", n): e("ファイル名")
-        if not a["title"].startswith("【コラム】"): e("タイトルは【コラム】で始める")
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d-[123]", n): e("ファイル名")
+        series = n.endswith("-3"); head = SERIES if series else "【コラム】"
+        if not a["title"].startswith(head): e(f"タイトルは{head}で始める")
         if len(a["title"]) > 50: e("タイトルが50文字超")
-        if not 150 <= len(body) <= 450: e(f"本文が{len(body)}字（150〜450字）")
+        lo, hi = (250, 550) if series else (150, 450)
+        if not lo <= len(body) <= hi: e(f"本文が{len(body)}字（{lo}〜{hi}字）")
+        if series:
+            ps = a["paragraphs"]; at = [i for i, s in enumerate(ps) if s.startswith("■")]
+            if [ps[i] for i in at] != HEADS or at[0] != 0 or any(j - i < 2 for i, j in zip(at, at[1:] + [len(ps)])):
+                e("見出しは ■事実 → ■問題 → ■私はこうしたい の順で、それぞれに本文を付ける")
         if not a["source"].startswith("参考："): e("参考資料がない")
         if not a.get("source_urls") or any(not u.startswith("https://") for u in a["source_urls"]): e("source_urls がない")
         if any(not re.match(r"https://([\w-]+\.)*(city\.hachioji\.tokyo\.jp|metro\.tokyo\.(lg\.)?jp|go\.jp)/", u) for u in a.get("source_urls", [])): e("公的機関以外の出典")
-        for w in NG:
+        for w in NG + (NG_SERIES if series else []):
             if w in text: e(f"使わない言葉「{w}」")
         if a["title"] in titles: e(f"タイトルが {titles[a['title']]} と同じ")
         titles[a["title"]] = n
