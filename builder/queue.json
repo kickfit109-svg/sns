@@ -220,16 +220,16 @@
   "theme": "地域",
   "title": "八王子で出勤前にジムへ行く人へ｜朝の20分筋トレの組み立て方",
   "keyword": "八王子 ジム 朝",
-  "status": "todo",
+  "status": "skip",
   "published": ""
  },
  {
   "slug": "takaosan-tairyoku",
   "theme": "地域",
-  "title": "高尾山に登る前の体力チェック｜どのコースから選ぶ？",
+  "title": "高尾山に初心者が登る前の体力チェック｜コースの選び方とケーブルカーの使い方",
   "keyword": "高尾山 初心者 体力",
-  "status": "todo",
-  "published": ""
+  "status": "done",
+  "published": "2026-12-30"
  },
  {
   "slug": "personal-gym-josei-erabikata",
