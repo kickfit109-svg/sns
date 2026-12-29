@@ -21,7 +21,7 @@ if aid == "--stock":
 src = sys.argv[3] if sys.argv[2:3] == ["--from"] else None
 if not re.fullmatch(r"\d{4}-\d\d-\d\d-[1-4]", aid): sys.exit("NG 記事番号")
 if aid[:10] != now.strftime("%Y-%m-%d"): sys.exit("NG 今日の記事ではない")
-if not ("2026-12-29" if aid.endswith(("-3", "-4")) else "2026-12-31") <= aid[:10] <= "2027-03-31": sys.exit("NG 公開する期間の外")
+if not ("2026-12-29" if aid.endswith(("-3", "-4")) else "2026-12-30") <= aid[:10] <= "2027-03-31": sys.exit("NG 公開する期間の外")
 if git("branch", "--show-current").stdout.strip() != BR: sys.exit("NG ブランチが違う")
 git("fetch", "origin", BR)
 if git("cat-file", "-e", f"origin/{BR}:{path}", check=False).returncode == 0:
