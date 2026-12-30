@@ -45,7 +45,7 @@ def load():
         titles[a["title"]] = n
         a["when"] = datetime.fromisoformat(a["date"]); a["id"] = n
         if a["when"].tzinfo is None: e("date に +09:00 がない")
-        elif a["when"] > datetime.now(JST) + timedelta(minutes=5): e("date が未来")
+        elif a["when"] > datetime.now(JST) + timedelta(minutes=60 if n.endswith("-1") and a["when"].hour == 6 else 5): e("date が未来")
         out.append(a)
     return out, errs
 

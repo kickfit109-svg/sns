@@ -1,9 +1,10 @@
 """書き終えた記事を公開する。使い方：python3 publish.py YYYY-MM-DD-N
-date を今の時刻にして feed.xml を作り直し、コミットして push する。
+date を今の時刻（朝の回を6時前に載せるときは6:00〜6:03）にして feed.xml を作り直し、コミットして push する。
 予備を使うとき：python3 publish.py YYYY-MM-DD-N --from reserve/xxx.json（使った予備は消える）
 予備を足したとき：python3 publish.py --stock（予備だけを push する。公開はされない）"""
 import json, os, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
+from publish_time import stamp
 
 JST = timezone(timedelta(hours=9)); BR = "vonnector-feed"
 aid = sys.argv[1]; path = f"articles/{aid}.json"; now = datetime.now(JST)
@@ -29,7 +30,7 @@ if git("cat-file", "-e", f"origin/{BR}:{path}", check=False).returncode == 0:
 git("checkout", "--", "feed.xml"); git("merge", "--ff-only", f"origin/{BR}")
 if src and (not re.fullmatch(r"reserve/(column|series)-\d\d\d\.json", src) or ("series" in src) != aid.endswith(("-3", "-4"))):
     sys.exit("NG 予備の種類が回と合わない")
-a = json.load(open(src or path, encoding="utf-8")); a["date"] = now.isoformat(timespec="seconds")
+a = json.load(open(src or path, encoding="utf-8")); a["date"] = stamp(aid, now).isoformat(timespec="seconds")
 json.dump(a, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 b = subprocess.run([sys.executable, "build_feed.py"], capture_output=True, text=True); print(b.stdout.strip())
 if b.returncode:
