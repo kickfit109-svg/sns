@@ -114,7 +114,7 @@ def cta():
 </div>"""
 
 def author():
-    return f"""<div class="author"><b>この記事について</b><br>{BRAND}（東京都八王子市狭間町）が、筋トレやジム選びでよく聞かれる疑問に答えるために書いています。運営者は元体育教師の川上一樹です。内容は運営者が確認して掲載しています。</div>"""
+    return f"""<div class="author"><b>この記事について</b><br>{BRAND}（東京都八王子市狭間町）が、筋トレやジム選びでよく聞かれる疑問に答えるために書いています。体や健康に関する数字は、公的機関などの資料をもとにしています。運営者は川上一樹です。</div>"""
 
 def footer():
     return f"""<footer class="ft"><b>{BRAND}</b><br>〒193-0941 東京都八王子市狭間町1455-5 メゾンドノア狭間1F<br>京王高尾線「狭間駅」徒歩4分／JR・京王「高尾駅」南口徒歩14分<br>営業時間 7:00〜21:00（完全予約制）<br><a href="/">トップ</a>　<a href="/column/">コラム一覧</a>　<a href="{IG}" data-ig="column_footer" target="_blank" rel="noopener">Instagram</a>　<a href="{MAP}" target="_blank" rel="noopener">Googleマップ</a>　<a href="/privacy/">プライバシーポリシー</a></footer>
@@ -177,7 +177,7 @@ for a in ARTICLES:
     art_ld = {"@context": "https://schema.org", "@type": "Article",
               "headline": a["title"], "description": a["desc"], "image": [OGP],
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
-              "author": {"@type": "Person", "name": "川上一樹", "jobTitle": "パーソナルジム109 運営者（元体育教師）"},
+              "author": {"@type": "Person", "name": "川上一樹", "jobTitle": "パーソナルジム109 運営者"},
               "publisher": {**org(), "image": OGP},
               "mainEntityOfPage": url, "inLanguage": "ja"}
     bc = breadcrumb([(BRAND, SITE + "/"), ("コラム", SITE + "/column/"), (a["title"], url)])
@@ -244,12 +244,15 @@ with open(idx, encoding="utf-8") as fp:
 S, E = "<!-- COLUMN:START", "<!-- COLUMN:END -->"
 a0 = top.index(S); a0 = top.index("-->", a0) + 3
 b0 = top.index(E)
-items = "\n".join(f'      <li><a href="/column/{a["slug"]}/"><span>{esc(a["theme"])}</span>{esc(a["title"])}</a></li>' for a in ARTICLES[:4])
+items = "\n".join(f'      <li><a href="/column/{a["slug"]}/"><span>{esc(a["theme"])}</span>{esc(a["title"])}</a></li>' for a in [x for x in ARTICLES if x["slug"] not in ("takao-personal-gym-erabikata", "takao-gym-shurui", "hazama-mejirodai-personal-gym")][:3])
+PINNED = [s for s in ["takao-personal-gym-erabikata", "takao-gym-shurui", "hazama-mejirodai-personal-gym"] if s in BY_SLUG]
+pinned = "\n".join(f'      <li><a href="/column/{s}/"><span>高尾でジムを探している方へ</span>{esc(BY_SLUG[s]["title"])}</a></li>' for s in PINNED)
 sec = f"""
 <section class="band warm" id="column">
   <div class="wrap">
     <div class="sec-t"><span class="en-t">COLUMN</span><h2>筋トレの疑問に<br>答えるコラム</h2></div>
     <ul class="col-list">
+{pinned}
 {items}
     </ul>
     <p class="col-more"><a href="/column/">コラムをすべて見る →</a></p>

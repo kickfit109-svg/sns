@@ -8,3 +8,12 @@
 /access/* /#access    301
 /faq      /#faq       301
 /faq/*    /#faq       301
+
+# 作り直し前の記事URL（Googleに登録が残っている）→ 同じ内容の記事へ
+/column/gym-tsuzukanai/*   /column/kintore-tsuzukanai/            301
+/column/diet-kintore/*     /column/onaka-yaseru-kintore/          301
+/column/taiken-junbi/*     /column/personal-gym-taiken-mochimono/ 301
+/column/30min-kouka/*      /column/kintore-20pun-kouka/           301
+/column/takaosan-kintore/* /column/takaosan-tozan-kintore/        301
+# 40代の記事を公開したら、公開した記事へ向け直す
+/column/40dai-kintore/*    /column/undoubusoku-kaishou/           302

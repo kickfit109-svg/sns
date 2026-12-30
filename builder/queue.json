@@ -232,6 +232,78 @@
   "published": "2026-12-30"
  },
  {
+  "slug": "takao-gym-shurui",
+  "theme": "地域",
+  "title": "高尾駅周辺でジムを探す前に",
+  "keyword": "高尾駅 ジム",
+  "status": "done",
+  "published": "2026-12-30"
+ },
+ {
+  "slug": "hazama-mejirodai-personal-gym",
+  "theme": "地域",
+  "title": "狭間・めじろ台でパーソナルジムに通うなら",
+  "keyword": "狭間 めじろ台 パーソナルジム",
+  "status": "done",
+  "published": "2026-12-30"
+ },
+ {
+  "slug": "personal-gym-shuu1",
+  "theme": "ジム選び",
+  "title": "パーソナルジムは週1回でも意味がある？家での運動との組み合わせ方",
+  "keyword": "パーソナルジム 週1回",
+  "status": "skip",
+  "published": ""
+ },
+ {
+  "slug": "protein-shoshinsha",
+  "theme": "筋トレの基本",
+  "title": "プロテインは飲んだほうがいい？初心者の考え方",
+  "keyword": "プロテイン 初心者",
+  "status": "skip",
+  "published": ""
+ },
+ {
+  "slug": "shokuji-seigen-kintore",
+  "theme": "ダイエット",
+  "title": "食事制限だけのダイエットと筋トレを組み合わせる違い",
+  "keyword": "ダイエット 食事制限 筋トレ",
+  "status": "skip",
+  "published": ""
+ },
+ {
+  "slug": "yoru-taberu-diet",
+  "theme": "ダイエット",
+  "title": "夜遅くに食べてしまう人のダイエットの考え方",
+  "keyword": "夜 食べる ダイエット",
+  "status": "skip",
+  "published": ""
+ },
+ {
+  "slug": "kintore-shouhi-calorie",
+  "theme": "ダイエット",
+  "title": "筋トレの消費カロリーはどれくらい？数字の見方",
+  "keyword": "筋トレ 消費カロリー",
+  "status": "skip",
+  "published": ""
+ },
+ {
+  "slug": "taishibouritsu-mikata",
+  "theme": "ダイエット",
+  "title": "体脂肪率の見方｜体重計の数字に振り回されないために",
+  "keyword": "体脂肪率 見方",
+  "status": "skip",
+  "published": ""
+ },
+ {
+  "slug": "hachioji-gym-tsudobarai",
+  "theme": "ジム選び",
+  "title": "八王子でジムを都度払いで使いたい人へ｜都度払い・回数券・月額の考え方",
+  "keyword": "八王子 ジム 都度払い",
+  "status": "todo",
+  "published": ""
+ },
+ {
   "slug": "personal-gym-josei-erabikata",
   "theme": "ジム選び",
   "title": "八王子で女性がパーソナルジムを選ぶときに見ておきたいこと",
@@ -240,26 +312,98 @@
   "published": ""
  },
  {
-  "slug": "personal-gym-shuu1",
+  "slug": "takao-diet-gym",
+  "theme": "地域",
+  "title": "高尾でダイエットのためにジムを探す人へ｜始める前に決めておきたいこと",
+  "keyword": "高尾 ダイエット ジム",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "nishihachioji-personal-gym",
+  "theme": "地域",
+  "title": "西八王子でパーソナルジムを探すとき、高尾・狭間方面も候補に入れる考え方",
+  "keyword": "西八王子 パーソナルジム",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "getsugaku-personal-gym",
   "theme": "ジム選び",
-  "title": "パーソナルジムは週1回でも意味がある？家での運動との組み合わせ方",
-  "keyword": "パーソナルジム 週1回",
+  "title": "月額制パーソナルジムのよいところと気をつけたいこと",
+  "keyword": "月額制 パーソナルジム",
   "status": "todo",
   "published": ""
  },
  {
-  "slug": "protein-shoshinsha",
-  "theme": "筋トレの基本",
-  "title": "プロテインは飲んだほうがいい？初心者の考え方",
-  "keyword": "プロテイン 初心者",
+  "slug": "takao-undoubusoku-walking",
+  "theme": "地域",
+  "title": "高尾・狭間で運動不足を解消する｜歩く日と筋トレの日の分け方",
+  "keyword": "高尾 運動不足 解消",
   "status": "todo",
   "published": ""
  },
  {
-  "slug": "shokuji-seigen-kintore",
-  "theme": "ダイエット",
-  "title": "食事制限だけのダイエットと筋トレを組み合わせる違い",
-  "keyword": "ダイエット 食事制限 筋トレ",
+  "slug": "40dai-kintore",
+  "theme": "体の悩み",
+  "title": "40代から筋トレを始める人へ｜最初の1か月の進め方",
+  "keyword": "40代 筋トレ 始める",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "personal-gym-keiyaku-kakunin",
+  "theme": "ジム選び",
+  "title": "パーソナルジムの契約前に読んでおきたい確認リスト",
+  "keyword": "パーソナルジム 契約 注意",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "takaosan-training-1kagetsu",
+  "theme": "地域",
+  "title": "高尾山に向けた1か月のトレーニング計画｜初心者の週ごとの進め方",
+  "keyword": "高尾山 トレーニング",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "personal-gym-counseling",
+  "theme": "ジム選び",
+  "title": "パーソナルジムのカウンセリングでは何を聞かれる？",
+  "keyword": "パーソナルジム カウンセリング",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "personal-gym-nyuukaikin",
+  "theme": "ジム選び",
+  "title": "パーソナルジムの入会金とは？払う前に確認すること",
+  "keyword": "パーソナルジム 入会金",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "hachioji-gym-shoshinsha",
+  "theme": "地域",
+  "title": "八王子でジムが初めての人へ｜最初の1日の流れと服装",
+  "keyword": "八王子 ジム 初心者",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "60dai-kintore",
+  "theme": "体の悩み",
+  "title": "60代からの筋トレで大切にしたいこと",
+  "keyword": "60代 筋トレ",
+  "status": "todo",
+  "published": ""
+ },
+ {
+  "slug": "taiken-ato-nyuukai-mayou",
+  "theme": "ジム選び",
+  "title": "体験のあと入会を迷ったら｜決める前に確認したいこと",
+  "keyword": "パーソナルジム 体験 入会 迷う",
   "status": "todo",
   "published": ""
  },
@@ -312,34 +456,10 @@
   "published": ""
  },
  {
-  "slug": "40dai-kintore-hajimeru",
-  "theme": "体の悩み",
-  "title": "40代から筋トレを始める人へ｜最初の1か月の進め方",
-  "keyword": "40代 筋トレ 始める",
-  "status": "todo",
-  "published": ""
- },
- {
-  "slug": "yoru-taberu-diet",
-  "theme": "ダイエット",
-  "title": "夜遅くに食べてしまう人のダイエットの考え方",
-  "keyword": "夜 食べる ダイエット",
-  "status": "todo",
-  "published": ""
- },
- {
   "slug": "jitaku-kintore-kahanshin",
   "theme": "筋トレの基本",
   "title": "自宅でできる下半身の筋トレ3種目",
   "keyword": "自宅 筋トレ 下半身",
-  "status": "todo",
-  "published": ""
- },
- {
-  "slug": "getsugaku-personal-gym",
-  "theme": "ジム選び",
-  "title": "月額制パーソナルジムのよいところと気をつけたいこと",
-  "keyword": "月額制 パーソナルジム",
   "status": "todo",
   "published": ""
  },
@@ -352,14 +472,6 @@
   "published": ""
  },
  {
-  "slug": "60dai-kintore",
-  "theme": "体の悩み",
-  "title": "60代からの筋トレで大切にしたいこと",
-  "keyword": "60代 筋トレ",
-  "status": "todo",
-  "published": ""
- },
- {
   "slug": "kintore-form-taisetsu",
   "theme": "筋トレの基本",
   "title": "筋トレのフォームはなぜ大事？自己流で起きやすいこと",
@@ -368,26 +480,10 @@
   "published": ""
  },
  {
-  "slug": "kintore-shouhi-calorie",
-  "theme": "ダイエット",
-  "title": "筋トレの消費カロリーはどれくらい？数字の見方",
-  "keyword": "筋トレ 消費カロリー",
-  "status": "todo",
-  "published": ""
- },
- {
   "slug": "hitoeki-aruku",
   "theme": "続け方",
   "title": "ひと駅歩くのは運動になる？通勤を使った体力づくり",
   "keyword": "ひと駅 歩く 効果",
-  "status": "todo",
-  "published": ""
- },
- {
-  "slug": "personal-gym-nyuukaikin",
-  "theme": "ジム選び",
-  "title": "パーソナルジムの入会金とは？払う前に確認すること",
-  "keyword": "パーソナルジム 入会金",
   "status": "todo",
   "published": ""
  },
@@ -408,14 +504,6 @@
   "published": ""
  },
  {
-  "slug": "taishibouritsu-mikata",
-  "theme": "ダイエット",
-  "title": "体脂肪率の見方｜体重計の数字に振り回されないために",
-  "keyword": "体脂肪率 見方",
-  "status": "todo",
-  "published": ""
- },
- {
   "slug": "kintore-issho-tsuzuku",
   "theme": "続け方",
   "title": "家族や友だちと一緒に筋トレを続けるコツ",
@@ -428,14 +516,6 @@
   "theme": "筋トレの基本",
   "title": "お尻の筋トレ｜初心者向けヒップリフトのやり方",
   "keyword": "お尻 筋トレ 初心者",
-  "status": "todo",
-  "published": ""
- },
- {
-  "slug": "personal-gym-counseling",
-  "theme": "ジム選び",
-  "title": "パーソナルジムのカウンセリングでは何を聞かれる？",
-  "keyword": "パーソナルジム カウンセリング",
   "status": "todo",
   "published": ""
  },
@@ -468,14 +548,6 @@
   "theme": "続け方",
   "title": "筋トレと睡眠の関係｜よく寝ることもトレーニングのうち",
   "keyword": "筋トレ 睡眠",
-  "status": "todo",
-  "published": ""
- },
- {
-  "slug": "taiken-ato-nyuukai-mayou",
-  "theme": "ジム選び",
-  "title": "体験のあと入会を迷ったら｜決める前に確認したいこと",
-  "keyword": "パーソナルジム 体験 入会 迷う",
   "status": "todo",
   "published": ""
  },
