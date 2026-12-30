@@ -21,7 +21,7 @@ SITE = "https://takaogym.netlify.app"
 BRAND = "パーソナルジム109"
 LINE = "https://lin.ee/vKigcTZ"
 IG = "https://www.instagram.com/takao_workout109/"
-MAP = "https://maps.app.goo.gl/SC8kmAij6pZujhAi8"
+MAP = "https://maps.app.goo.gl/MYJMQxk2FULZdeNe9"
 OGP = SITE + "/ogp.jpg"
 
 BY_SLUG = {a["slug"]: a for a in ARTICLES}
