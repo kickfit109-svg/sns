@@ -300,16 +300,16 @@
   "theme": "ジム選び",
   "title": "八王子でジムを都度払いで使いたい人へ｜都度払い・回数券・月額の考え方",
   "keyword": "八王子 ジム 都度払い",
-  "status": "todo",
+  "status": "skip",
   "published": ""
  },
  {
   "slug": "personal-gym-josei-erabikata",
   "theme": "ジム選び",
-  "title": "八王子で女性がパーソナルジムを選ぶときに見ておきたいこと",
+  "title": "八王子で女性がパーソナルジムを選ぶときに見ておきたいこと｜体験で聞いておくこと",
   "keyword": "八王子 パーソナルジム 女性",
-  "status": "todo",
-  "published": ""
+  "status": "done",
+  "published": "2026-12-31"
  },
  {
   "slug": "takao-diet-gym",
