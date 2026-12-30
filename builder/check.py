@@ -6,8 +6,8 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, "builder", "articles")
 THEMES = {"筋トレの基本", "ダイエット", "ジム選び", "続け方", "体の悩み", "地域"}
-ALLOWED_YEN = {"0", "2,000", "9,900", "19,800", "29,700", "2,475", "8,910", "15,000", "10,000", "5,000"}
-BANNED = ["いかがでしたか", "と言えるでしょう", "結論から言うと", "単なる", "こそが重要", "可能性を秘め", "さあ、",
+ALLOWED_YEN = {"0", "2,000", "9,900", "14,850", "19,800", "2,900", "3,300", "4,950", "6,600", "118,800", "15,000", "10,000", "5,000"}
+BANNED = ["パーソナルジム109", "月4回", "2,475円", "平日昼割", "いかがでしたか", "と言えるでしょう", "結論から言うと", "単なる", "こそが重要", "可能性を秘め", "さあ、",
           "必ずやせ", "必ず痩せ", "絶対にやせ", "絶対に痩せ", "確実にやせ", "確実に痩せ", "八王子一", "日本一", "業界最安",
           "お客様の声", "会員さんの声", "Aさん", "Bさん", "さん（", "ビフォーアフター"]
 VOID = {"br", "img", "hr", "meta", "link", "input"}
@@ -49,7 +49,7 @@ for f, a in data:
         E(f"本文 {len(text)}字（1,200〜2,500字が目安）")
     h2 = re.findall(r"<h2>(.*?)</h2>", body)
     if not 4 <= len(h2) <= 7: E(f"h2 が {len(h2)}個（4〜6個）")
-    if h2 and "109" not in h2[-1]: E("最後の h2 は「パーソナルジム109〜」の節にする")
+    if h2 and "テングジム" not in h2[-1]: E("最後の h2 は「テングジム〜」の節にする")
     if re.search(r"<(h1|script|style|iframe)", body + a.get("answer", "")): E("本文に h1/script/style/iframe は使えません")
     b = Bal(); b.feed(body); b.close()
     if b.err or b.stack: E(f"HTMLの閉じ忘れ {b.err[:2]} {b.stack[:3]}")

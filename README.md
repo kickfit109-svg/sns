@@ -1,4 +1,4 @@
-# パーソナルジム109 サイト（takaogym.netlify.app）
+# テングジム サイト（takaogym.netlify.app）
 
 このブランチ `takaogym-site` が公開サイトの元データです。Netlify は `public/` をそのまま公開します。
 

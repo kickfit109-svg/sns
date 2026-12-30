@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-パーソナルジム109 コラム生成スクリプト
+テングジム コラム生成スクリプト
   使い方:  python3 builder/build.py
   builder/articles/*.json を読み、public/column/ 以下・public/sitemap.xml・
   public/index.html のコラム欄（COLUMN:START〜END の間）を作り直す。
@@ -18,7 +18,7 @@ for f in glob.glob(os.path.join(ART_DIR, "*.json")):
 ARTICLES.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)
 
 SITE = "https://takaogym.netlify.app"
-BRAND = "パーソナルジム109"
+BRAND = "テングジム"
 LINE = "https://lin.ee/vKigcTZ"
 IG = "https://www.instagram.com/takao_workout109/"
 MAP = "https://maps.app.goo.gl/MYJMQxk2FULZdeNe9"
@@ -107,17 +107,17 @@ def header():
 def cta():
     return f"""<div class="cta">
 <p class="small">高尾・狭間・めじろ台から通いやすい</p>
-<p class="big">1回20分・月9,900円〜<br>体験2,000円 → <em>当日入会で0円</em></p>
+<p class="big">1回20分・月3回9,900円〜<br>体験2,000円 → <em>当日入会で0円</em></p>
 <p class="small">運動初心者大歓迎／相談だけでもOK／無理な勧誘なし</p>
 <a class="btn-line" href="{LINE}" data-line="column_cta" target="_blank" rel="noopener">LINEで体験を予約する</a>
-<p class="small"><a href="/">高尾・狭間のパーソナルジム109の料金・アクセスを見る</a></p>
+<p class="small"><a href="/">高尾・狭間のパーソナルジム「テングジム」の料金・アクセスを見る</a></p>
 </div>"""
 
 def author():
     return f"""<div class="author"><b>この記事について</b><br>{BRAND}（東京都八王子市狭間町）が、筋トレやジム選びでよく聞かれる疑問に答えるために書いています。体や健康に関する数字は、公的機関などの資料をもとにしています。運営者は川上一樹です。</div>"""
 
 def footer():
-    return f"""<footer class="ft"><b>{BRAND}</b><br>〒193-0941 東京都八王子市狭間町1455-5 メゾンドノア狭間1F<br>京王高尾線「狭間駅」徒歩4分／JR・京王「高尾駅」南口徒歩14分<br>営業時間 7:00〜21:00（完全予約制）<br><a href="/">トップ</a>　<a href="/column/">コラム一覧</a>　<a href="{IG}" data-ig="column_footer" target="_blank" rel="noopener">Instagram</a>　<a href="{MAP}" target="_blank" rel="noopener">Googleマップ</a>　<a href="/privacy/">プライバシーポリシー</a></footer>
+    return f"""<footer class="ft"><b>{BRAND}</b><br>〒193-0941 東京都八王子市狭間町1455-5 メゾンドノア狭間1F<br>京王高尾線「狭間駅」徒歩4分／JR・京王「高尾駅」南口徒歩14分<br>営業時間 6:00〜23:00（完全予約制）<br><a href="/">トップ</a>　<a href="/column/">コラム一覧</a>　<a href="{IG}" data-ig="column_footer" target="_blank" rel="noopener">Instagram</a>　<a href="{MAP}" target="_blank" rel="noopener">Googleマップ</a>　<a href="/privacy/">プライバシーポリシー</a></footer>
 <div class="fixed"><a class="btn-line" href="{LINE}" data-line="column_sticky" target="_blank" rel="noopener">LINEで体験予約（当日入会で体験0円）</a></div>
 <script src="/assets/config.js"></script>
 <script src="/assets/track.js"></script>"""
@@ -177,7 +177,7 @@ for a in ARTICLES:
     art_ld = {"@context": "https://schema.org", "@type": "Article",
               "headline": a["title"], "description": a["desc"], "image": [OGP],
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
-              "author": {"@type": "Person", "name": "川上一樹", "jobTitle": "パーソナルジム109 運営者"},
+              "author": {"@type": "Person", "name": "川上一樹", "jobTitle": "テングジム 運営者"},
               "publisher": {**org(), "image": OGP},
               "mainEntityOfPage": url, "inLanguage": "ja"}
     bc = breadcrumb([(BRAND, SITE + "/"), ("コラム", SITE + "/column/"), (a["title"], url)])
@@ -188,7 +188,7 @@ for a in ARTICLES:
     rel = '<div class="rel"><h2>あわせて読みたい</h2><ul class="cards">' + "".join(card(BY_SLUG[r]) for r in related(a)) + "</ul></div>"
     s = head(page_title, a["desc"], url, [art_ld, bc]) + header() + f"""
 <main class="wrap">
-<nav class="bc"><a href="/">高尾のパーソナルジム109</a> ＞ <a href="/column/">コラム</a> ＞ {esc(a["theme"])}</nav>
+<nav class="bc"><a href="/">高尾のパーソナルジム「テングジム」</a> ＞ <a href="/column/">コラム</a> ＞ {esc(a["theme"])}</nav>
 <article>
 <span class="tag">{esc(a["theme"])}</span>
 <h1>{esc(a["title"])}</h1>
@@ -210,7 +210,7 @@ for a in ARTICLES:
     if a["theme"] not in themes: themes.append(a["theme"])
 hub_url = SITE + "/column/"
 hub_title = f"筋トレ・ダイエット・ジム選びのコラム｜高尾・八王子の{BRAND}"
-hub_desc = f"高尾・狭間のパーソナルジム109が、筋トレの回数や時間、ダイエット、パーソナルジムの料金や体験など、よくある疑問に答えるコラムです。"
+hub_desc = f"高尾・狭間のパーソナルジム「テングジム」が、筋トレの回数や時間、ダイエット、パーソナルジムの料金や体験など、よくある疑問に答えるコラムです。"
 coll_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": hub_title, "description": hub_desc, "url": hub_url,
            "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE + "/"},
            "mainEntity": {"@type": "ItemList", "itemListElement": [
@@ -222,7 +222,7 @@ s = head(hub_title, hub_desc, hub_url, [coll_ld, breadcrumb([(BRAND, SITE + "/")
 <main class="wrap">
 <nav class="bc"><a href="/">トップ</a> ＞ コラム</nav>
 <h1>筋トレ・ダイエット・ジム選びのコラム</h1>
-<p class="lead">高尾・狭間のパーソナルジム109が、筋トレを始める人によく聞かれる疑問に答えています。運動が久しぶりの人も、まずは気になる記事から読んでみてください。</p>
+<p class="lead">高尾・狭間のパーソナルジム「テングジム」が、筋トレを始める人によく聞かれる疑問に答えています。運動が久しぶりの人も、まずは気になる記事から読んでみてください。</p>
 {blocks}
 {cta()}
 </main>
